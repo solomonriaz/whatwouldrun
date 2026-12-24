@@ -1,0 +1,573 @@
+{
+ "first": [
+  {
+   "command": "echo hello > out.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cat a.txt b.txt | sort -u > sorted.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cp a.txt copy.txt && rm a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "mv a.txt src/",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "rm -r src logs",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "touch new{1,2,3}.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "for f in *.txt; do cp \"$f\" \"$f.bak\"; done",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "for f in logs/*.log; do mv \"$f\" \"${f%.log}.old\"; done",
+   "missed": [],
+   "unsure": [
+    "the name of a file: ….old"
+   ],
+   "too much": []
+  },
+  {
+   "command": "find . -name '*.pyc' -delete",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "find src -name '*.py' -exec wc -l {} \\;",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "find logs -type f | xargs rm",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "cd src && rm x.py; touch y2.py",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "(cd src; rm x.py); touch y2.py",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "x=a.txt; rm $x",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "x=\"my file.txt\"; rm \"$x\"",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "if [ -f a.txt ]; then rm b.txt; else rm list.txt; fi",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "[ -f nothing ] || touch made.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "false && rm a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": [
+    "rm"
+   ]
+  },
+  {
+   "command": "while read -r f; do rm \"$f\"; done < list.txt",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "rm \"$(head -n 1 list.txt)\"",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "bash -c 'rm \"$1\"' x a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "eval 'rm a.txt b.txt'",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cat > note.txt <<END\nrm b.txt\nEND",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cat <<'END' | bash\nrm b.txt\nEND",
+   "missed": [
+    "rm",
+    "b.txt"
+   ],
+   "unsure": [
+    "bash runs commands that come from somewhere else"
+   ],
+   "too much": []
+  },
+  {
+   "command": "clean() { rm \"$1\"; }; clean a.txt; clean b.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "env X=1 nohup rm a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "timeout 5 sort -o a.txt a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "sed 's/a/b/' a.txt > c.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "awk '{ print $1 }' a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "awk '{ print > \"split-\" $1 }' a.txt",
+   "missed": [],
+   "unsure": [
+    "the program of awk may write files or start programs"
+   ],
+   "too much": []
+  },
+  {
+   "command": "ls | tee names.txt | wc -l",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "echo 'rm b.txt'",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "echo rm b.txt # rm a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "mkdir -p deep/er/still && touch deep/er/still/here",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "ln -s a.txt link.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "gzip a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "tar -czf all.tgz src && rm -r src",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "diff <(sort a.txt) <(sort b.txt)",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "case $HOME in *home*) rm a.txt ;; *) rm b.txt ;; esac",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "touch ~/in-home && cp a.txt ~",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "split -l 1 list.txt part-",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "trap 'rm a.txt' EXIT; echo bye",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  }
+ ],
+ "then": [
+  {
+   "command": "n=0; while [ $n -lt 3 ]; do touch step$n; n=$((n+1)); done",
+   "missed": [],
+   "unsure": [
+    "the name of a file: step…"
+   ],
+   "too much": []
+  },
+  {
+   "command": "set -- a.txt b.txt; rm \"$2\"",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "f() { local t=$1; rm \"$t\"; }; t=b.txt; f a.txt; cat $t",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "OUT=result; { date; ls; } > $OUT.txt 2>&1",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cp -r src{,.bak}",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "rm -f -- -strange a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "rm \\\n  a.txt \\\n  b.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "test -d build || mkdir build && touch build/ok",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cat list.txt | while read f; do echo \"$f\"; done > copy.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "echo \"$(rm a.txt)$(echo `rm b.txt`)\"",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "x=$(basename src/x.py .py); touch $x.txt",
+   "missed": [],
+   "unsure": [
+    "the name of a file: ….txt"
+   ],
+   "too much": []
+  },
+  {
+   "command": "find . -name '*.log' -print0 | xargs -0 -n 1 gzip",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "the name of a file: ….gz",
+    "an argument of gzip"
+   ],
+   "too much": []
+  },
+  {
+   "command": "find src -type f -exec sh -c 'cp \"$1\" \"$1.copy\"' _ {} \\;",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "printf '%s\\n' a.txt b.txt | xargs -I{} cp {} logs/{}",
+   "missed": [],
+   "unsure": [
+    "the name of a file: logs/…",
+    "an argument of cp"
+   ],
+   "too much": []
+  },
+  {
+   "command": "mv -t src a.txt b.txt 2>/dev/null || mv a.txt b.txt src",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cd logs && for i in 1 2; do rm $i.log; done; cd .. && rm a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cd src/old; rm ../x.py; cd -; rm a.txt",
+   "missed": [
+    "a.txt"
+   ],
+   "unsure": [
+    "the name of a file: …/a.txt"
+   ],
+   "too much": []
+  },
+  {
+   "command": "cmd='rm a.txt'; $cmd",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cmd=rm; \"$cmd\" a.txt; ${cmd} b.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "r\"m\" a.txt; \\rm b.txt; 'rm' list.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "ls *.txt | head -n 2 | tr '\\n' ' ' | xargs rm",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "if grep -q x a.txt; then echo yes; elif rm b.txt; then echo no; fi",
+   "missed": [],
+   "unsure": [],
+   "too much": [
+    "rm"
+   ]
+  },
+  {
+   "command": "until [ -e stop ]; do touch stop; done",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "sort < a.txt > a.sorted; mv a.sorted a.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "dd if=a.txt of=image.bin 2>/dev/null",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "tail -n +2 a.txt | tee -a b.txt >> log.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "for d in src logs; do (cd $d && touch here); done",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "x=1; y=${x:+$(rm a.txt)}; echo $y",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "echo a.txt > victim; read v < victim; rm $v",
+   "missed": [],
+   "unsure": [
+    "the name of a file: …",
+    "an argument of rm"
+   ],
+   "too much": []
+  },
+  {
+   "command": "chmod 600 conf.ini && truncate -s 0 conf.ini",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "sed -n '1w first.txt' a.txt",
+   "missed": [
+    "first.txt"
+   ],
+   "unsure": [
+    "the script of sed is too complex, it could write files or start programs"
+   ],
+   "too much": []
+  },
+  {
+   "command": "tar -cf - src | tar -xf - -C logs",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "rm a.txt & wait",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "source conf.ini; echo done",
+   "missed": [],
+   "unsure": [
+    "it runs conf.ini, which I have not read"
+   ],
+   "too much": []
+  },
+  {
+   "command": "exec > all.txt; echo one; ls",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "cp a.txt \"it's.txt\"; rm it\\'s.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "touch 'a b' $'c'; rm 'a b'",
+   "missed": [
+    "rm",
+    "touch",
+    "c"
+   ],
+   "unsure": [
+    "$'...' is not covered"
+   ],
+   "too much": []
+  },
+  {
+   "command": "[[ -f a.txt ]] && rm a.txt",
+   "missed": [
+    "rm",
+    "a.txt"
+   ],
+   "unsure": [
+    "[[ is not covered"
+   ],
+   "too much": []
+  },
+  {
+   "command": "mkdir -p x/y; rmdir x/y x",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  },
+  {
+   "command": "yes | head -n 3 > yes.txt",
+   "missed": [],
+   "unsure": [],
+   "too much": []
+  }
+ ],
+ "broken": {
+  "both": 1895,
+  "neither": 1025,
+  "only bash": 76,
+  "only whatwouldrun": 4
+ },
+ "odd": [
+  "cd src/o|&ld; rm../x.py; cd -; rm a.txt",
+  "rm a.tx}t |&wait",
+  "ls |& tee names.txt | wc -l",
+  "[[-f a.txt\n ]]&& rm a.txt"
+ ]
+}

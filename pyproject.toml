@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatwouldrun"
+version = "0.1.0"
+description = "Says which programs a shell command would start and which files it would change, without running it"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+whatwouldrun = "whatwouldrun:main"
+
+[tool.setuptools]
+py-modules = ["whatwouldrun", "shell", "programs"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+
+[tool.ruff]
+line-length = 120
