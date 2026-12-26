@@ -39,6 +39,11 @@ def test_a_complete_answer_misses_nothing_that_really_happens(command):
         ("echo a#b; rm x", ["rm"], [], ["x"]),
         ("curl -s https://a.example/x/y.zip -O", ["curl"], ["y.zip"], []),
         ("ls > /dev/null 2>&1", ["ls"], [], []),
+        ("tar -czf a.tgz b", ["gzip", "tar"], ["a.tgz"], []),
+        ("tar cjf a.tbz b", ["bzip2", "tar"], ["a.tbz"], []),
+        ("tar -xf a.tar.xz -C b", ["tar", "xz"], ["b/*"], []),
+        ("tar -tzf a", ["gzip", "tar"], [], []),
+        ("tar -cf a.tar b", ["tar"], ["a.tar"], []),
         ("f() { rm $1; g; }; g() { touch z; }; f y", ["rm", "touch"], ["z"], ["y"]),
     ],
 )

@@ -240,7 +240,9 @@
    "command": "tar -czf all.tgz src && rm -r src",
    "missed": [],
    "unsure": [],
-   "too much": []
+   "too much": [
+    "gzip"
+   ]
   },
   {
    "command": "diff <(sort a.txt) <(sort b.txt)",

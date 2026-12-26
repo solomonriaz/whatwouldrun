@@ -251,6 +251,10 @@ def dd(args):
     return [(what, parts[k]) for k, what in (("if", "read"), ("of", "write")) if k in parts]
 
 
+# The tar of Linux starts another program to compress. When it reads, it notices by itself that it has to.
+COMPRESS = {"z": ("gzip", (".gz", ".tgz")), "j": ("bzip2", (".bz2", ".tbz", ".tbz2")), "J": ("xz", (".xz", ".txz"))}
+
+
 def tar(args):
     if args and not args[0].startswith("-"):
         args = ["-" + args[0], *args[1:]]
@@ -258,6 +262,10 @@ def tar(args):
     out = [("unsure", f"I do not know the option {a} of tar") for a in strange]
     given = dict(found)
     archive, folder = [given["f"]] if given.get("f", "-") != "-" else [], given.get("C", ".").rstrip("/")
+    reads = "x" in given or "t" in given
+    for key, (program, endings) in COMPRESS.items():
+        if key in given or (reads and any(a.endswith(endings) for a in archive)):
+            out.append(("run", f"{program} -d" if reads else program))
     if "x" in given:
         return [*out, *(("read", a) for a in archive), ("write", folder + "/*")]
     if "t" in given:
