@@ -69,7 +69,7 @@ From `results.json`, written by `python benchmark.py`. The commands are in `case
 
 The second row is after a fix. In the first run one of the 40 was wrong: after `cd -` it named a file in an unknown folder and still called the answer complete.
 
-Complete does not mean exact. In 2 of the complete answers there is a program that did not start, because both sides of an `if`, `&&` or `||` count.
+Complete does not mean exact. In 3 of the complete answers there is a program that did not start. In two of them both sides of an `if`, `&&` or `||` count, and in the third the `tar` of the Mac compresses without starting `gzip`.
 
 **Broken commands.** I also changed the commands by chance and compared with `bash -n`, which reads a command and does not run it. Of 3,000 commands, both read 1,895 and both refused 1,025. 76 were only read by bash, mostly because of parts I do not cover. 4 were only read here. In three of these the reason is `|&`, which the old bash of macOS does not know.
 
@@ -78,7 +78,7 @@ Complete does not mean exact. In 2 of the complete answers there is a program th
 - **It believes names.** If `ls` is an alias, or another program called `ls` comes first in the `PATH`, the answer is about the wrong program.
 - **It believes that `cd` works.** After `cd build; rm -r *` it says that files in `build` are deleted. If there is no such folder, bash deletes the ones right here.
 - **Files with strange names.** `rm *` in a folder with a file called `-rf` is a different command.
-- **Mac and Linux differ.** `sed -i 's/a/b/' x` is read as on Linux.
+- **Mac and Linux differ.** `sed -i 's/a/b/' x` is read as on Linux. So is `tar -czf`, which starts `gzip` there but not on a Mac.
 
 ## Run it
 
